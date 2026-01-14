@@ -1,0 +1,17 @@
+package pharmacie.dao;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import pharmacie.entity.Dispensaire;
+
+public interface DispensaireRepository extends JpaRepository<Dispensaire, Integer> {
+
+    /**
+     * Trouve tous les dispensaires d'une région donnée
+     * @param region région recherchée
+     * @return liste des dispensaires
+     */
+    List<Dispensaire> findByRegion(String region);
+}
